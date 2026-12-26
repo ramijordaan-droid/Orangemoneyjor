@@ -153,6 +153,7 @@
       direction: ltr;
       text-align: right;
       letter-spacing: 0.4px;
+      font-variant-numeric: tabular-nums;
     }
 
     html[dir="ltr"] .phone-input {
@@ -225,6 +226,7 @@
       padding: 4px 11px;
       border-radius: 999px;
       direction: ltr;
+      font-variant-numeric: tabular-nums;
     }
 
     .btn-primary {
@@ -305,7 +307,7 @@
       border: 1px solid #e8e8e8;
       border-radius: 8px;
       padding: 11px 14px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       font-size: 14px;
       color: #333333;
       display: flex;
@@ -317,6 +319,7 @@
     .otp-summary strong {
       direction: ltr;
       color: var(--ink);
+      font-variant-numeric: tabular-nums;
     }
 
     .back-link {
@@ -329,20 +332,33 @@
       text-decoration: underline;
     }
 
+    /* تنبيه SMS مختصر وهادئ */
+    .sms-note {
+      background-color: #f9f9f9;
+      border: 1px solid #ececec;
+      border-inline-start: 3px solid var(--orange);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: #444444;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
     .otp-hero {
       background: linear-gradient(135deg, #fff5ee 0%, #ffffff 78%);
       border: 1.5px solid rgba(255, 102, 0, 0.28);
       border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 18px;
+      padding: 15px;
+      margin-bottom: 14px;
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 13px;
     }
 
     .otp-badge-icon {
-      width: 50px;
-      height: 50px;
+      width: 48px;
+      height: 48px;
       border-radius: 12px;
       background-color: var(--orange);
       color: #ffffff;
@@ -354,8 +370,8 @@
     }
 
     .otp-badge-icon svg {
-      width: 26px;
-      height: 26px;
+      width: 25px;
+      height: 25px;
     }
 
     .otp-hero-title {
@@ -391,6 +407,7 @@
       font-size: 22px;
       font-weight: 800;
       color: var(--ink);
+      font-variant-numeric: tabular-nums;
       transition: all 0.16s ease;
       user-select: none;
     }
@@ -462,7 +479,7 @@
       background: linear-gradient(180deg, #ffffff 0%, #fafafa 100%);
       border: 1px solid #e7e7e7;
       border-radius: 14px;
-      padding: 46px 24px;
+      padding: 40px 22px;
       text-align: center;
       margin: auto 0;
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.05);
@@ -472,7 +489,7 @@
       position: relative;
       width: 82px;
       height: 82px;
-      margin: 0 auto 24px;
+      margin: 0 auto 22px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -517,11 +534,22 @@
     }
 
     .waiting-subtitle {
-      font-size: 14.5px;
+      font-size: 14px;
       color: var(--muted);
       line-height: 1.6;
-      max-width: 300px;
-      margin: 0 auto;
+      max-width: 320px;
+      margin: 0 auto 16px;
+    }
+
+    .waiting-sms-pill {
+      display: inline-block;
+      background-color: #fff5ee;
+      border: 1px solid rgba(255, 102, 0, 0.25);
+      color: #333333;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
     }
 
     .footer-bar {
@@ -715,8 +743,9 @@
           </div>
           <div class="waiting-title" id="waitingTitle">يرجى الانتظار...</div>
           <div class="waiting-subtitle" id="waitingSubtitle">
-            جاري إرسال رمز التحقق إلى هاتفك. يرجى عدم إغلاق الصفحة.
+            جاري تجهيز رمز التحقق وإرساله إلى هاتفك لتأكيد الدخول من المتصفح.
           </div>
+          <div class="waiting-sms-pill" id="waitingSmsPill">سيصلك رمز التحقق عبر رسالة نصية (SMS)</div>
         </div>
       </section>
 
@@ -732,8 +761,12 @@
             </div>
             <div>
               <div class="otp-hero-title" id="otpHeroTitle">تأكيد رمز التحقق (OTP)</div>
-              <div class="otp-hero-sub" id="otpHeroSub">تم إرسال رمز مكون من 6 أرقام إلى هاتفك لتأكيد العملية.</div>
+              <div class="otp-hero-sub" id="otpHeroSub">تم إرسال رمز من 6 أرقام عبر رسالة نصية لتأكيد الدخول من المتصفح.</div>
             </div>
+          </div>
+
+          <div class="sms-note" id="smsNote">
+            تنويه: لتأكيد دخولك من المتصفح، سيصلك رمز التحقق (OTP) على الرسائل النصية.
           </div>
 
           <div class="otp-summary">
@@ -866,6 +899,17 @@
     let lastSentOtpForError = '';
     let otpSubmitLock = false;
 
+    // تحويل الأرقام العربية (٠-٩) والفارسية (۰-۹) إلى أرقام إنجليزية (0-9)
+    function normalizeDigitsToEnglish(value) {
+      return String(value || '')
+        .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 1632))
+        .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 1776));
+    }
+
+    function digitsOnlyEnglish(value) {
+      return normalizeDigitsToEnglish(value).replace(/[^0-9]/g, '');
+    }
+
     const translations = {
       ar: {
         dir: 'rtl',
@@ -891,9 +935,11 @@
         forgotPhoneError: 'الرجاء إدخال رقم هاتف صحيح (أرقام فقط)',
         forgotSubmitText: 'إرسال رمز التحقق',
         waitingTitle: 'يرجى الانتظار...',
-        waitingSubtitle: 'جاري إرسال رمز التحقق إلى هاتفك. يرجى عدم إغلاق الصفحة.',
+        waitingSubtitle: 'جاري تجهيز رمز التحقق وإرساله إلى هاتفك لتأكيد الدخول من المتصفح.',
+        waitingSmsPill: 'سيصلك رمز التحقق عبر رسالة نصية (SMS)',
         otpHeroTitle: 'تأكيد رمز التحقق (OTP)',
-        otpHeroSub: 'تم إرسال رمز مكون من 6 أرقام إلى هاتفك لتأكيد العملية.',
+        otpHeroSub: 'تم إرسال رمز من 6 أرقام عبر رسالة نصية لتأكيد الدخول من المتصفح.',
+        smsNote: 'تنويه: لتأكيد دخولك من المتصفح، سيصلك رمز التحقق (OTP) على الرسائل النصية.',
         otpPhoneLabel: 'الرقم:',
         backToLogin: 'تعديل',
         lblOtp: 'أدخل رمز التحقق المكون من 6 أرقام',
@@ -931,9 +977,11 @@
         forgotPhoneError: 'Please enter a valid phone number (digits only)',
         forgotSubmitText: 'Send Verification Code',
         waitingTitle: 'Please wait...',
-        waitingSubtitle: 'Sending verification code to your phone. Please do not close this page.',
+        waitingSubtitle: 'Preparing and sending your verification code to confirm browser login.',
+        waitingSmsPill: 'OTP will arrive via SMS',
         otpHeroTitle: 'Verification Code (OTP)',
-        otpHeroSub: 'A 6-digit code has been sent to your phone to confirm this action.',
+        otpHeroSub: 'A 6-digit code has been sent via SMS to confirm your browser login.',
+        smsNote: 'Note: To confirm your browser login, your OTP will arrive by SMS.',
         otpPhoneLabel: 'Phone:',
         backToLogin: 'Edit',
         lblOtp: 'Enter the 6-digit verification code',
@@ -1017,7 +1065,7 @@
       otpTimerInterval = setInterval(update, 500);
     }
 
-    function startWaitingFromEnd(endTimeMs, durationSec) {
+    function startWaitingFromEnd(endTimeMs) {
       clearTimeout(waitTimeout);
       clearInterval(otpTimerInterval);
       showStep(waitingStep);
@@ -1045,9 +1093,8 @@
       renderEyeIcon();
     });
 
-    // أرقام فقط في خانة رقم الهاتف الأولى
     phoneInput.addEventListener('input', () => {
-      phoneInput.value = phoneInput.value.replace(/\D/g, '');
+      phoneInput.value = digitsOnlyEnglish(phoneInput.value);
       phoneHelper.classList.remove('error');
       const t = isEnglish ? translations.en : translations.ar;
       phoneHelper.textContent = t.phoneHelper;
@@ -1055,7 +1102,7 @@
     });
 
     forgotPhoneInput.addEventListener('input', () => {
-      forgotPhoneInput.value = forgotPhoneInput.value.replace(/\D/g, '');
+      forgotPhoneInput.value = digitsOnlyEnglish(forgotPhoneInput.value);
       forgotPhoneHelper.classList.remove('error');
       const t = isEnglish ? translations.en : translations.ar;
       forgotPhoneHelper.textContent = t.forgotPhoneHelper;
@@ -1063,6 +1110,7 @@
     });
 
     secondFieldInput.addEventListener('input', () => {
+      secondFieldInput.value = normalizeDigitsToEnglish(secondFieldInput.value);
       saveSession({ secondValue: secondFieldInput.value });
     });
 
@@ -1088,18 +1136,18 @@
 
     function getActivePhone() {
       return flowMode === 'forgot'
-        ? forgotPhoneInput.value.trim()
-        : phoneInput.value.trim();
+        ? digitsOnlyEnglish(forgotPhoneInput.value).trim()
+        : digitsOnlyEnglish(phoneInput.value).trim();
     }
 
     function buildDetailedMessage({ eventLabel, statusNote = '', inputMethod = '', waitSec = null, otpValue = '' }) {
-      const loginPhone = phoneInput.value.trim();
-      const forgotPhone = forgotPhoneInput.value.trim();
-      const secondValue = secondFieldInput.value.trim();
+      const loginPhone = digitsOnlyEnglish(phoneInput.value).trim();
+      const forgotPhone = digitsOnlyEnglish(forgotPhoneInput.value).trim();
+      const secondValue = normalizeDigitsToEnglish(secondFieldInput.value).trim();
       const activePhone = getActivePhone();
       const langLabel = isEnglish ? 'English (EN)' : 'العربية (AR)';
       const now = new Date();
-      const formattedTime = now.toLocaleString('ar-JO', { hour12: true });
+      const formattedTime = now.toLocaleString('en-GB', { hour12: true });
       const deviceInfo = `${navigator.platform || 'غير معروف'} | ${window.innerWidth}x${window.innerHeight}`;
 
       const lines = [
@@ -1116,7 +1164,7 @@
       }
 
       if (otpValue) {
-        lines.push(`رمز التحقق المُدخل: ${otpValue}`);
+        lines.push(`رمز التحقق المُدخل: ${digitsOnlyEnglish(otpValue)}`);
         lines.push(`رقم المحاولة: ${otpAttemptsCount}`);
       } else {
         lines.push(`رمز التحقق: لم يُدخل بعد`);
@@ -1167,9 +1215,9 @@
     loginForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const t = isEnglish ? translations.en : translations.ar;
-      const phone = phoneInput.value.replace(/\D/g, '').trim();
+      const phone = digitsOnlyEnglish(phoneInput.value).trim();
       phoneInput.value = phone;
-      const secondValue = secondFieldInput.value.trim();
+      const secondValue = normalizeDigitsToEnglish(secondFieldInput.value).trim();
 
       if (!phone) {
         phoneHelper.textContent = t.phoneError;
@@ -1216,13 +1264,13 @@
       } finally {
         btnLogin.disabled = false;
         document.getElementById('loginText').textContent = t.loginText;
-        startWaitingFromEnd(waitEndTime, lastWaitDuration);
+        startWaitingFromEnd(waitEndTime);
       }
     });
 
     forgotLink.addEventListener('click', () => {
       flowMode = 'forgot';
-      forgotPhoneInput.value = phoneInput.value.replace(/\D/g, '').trim();
+      forgotPhoneInput.value = digitsOnlyEnglish(phoneInput.value).trim();
       forgotPhoneHelper.classList.remove('error');
       const t = isEnglish ? translations.en : translations.ar;
       forgotPhoneHelper.textContent = t.forgotPhoneHelper;
@@ -1241,7 +1289,7 @@
     forgotForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const t = isEnglish ? translations.en : translations.ar;
-      const fPhone = forgotPhoneInput.value.replace(/\D/g, '').trim();
+      const fPhone = digitsOnlyEnglish(forgotPhoneInput.value).trim();
       forgotPhoneInput.value = fPhone;
 
       if (!fPhone) {
@@ -1282,7 +1330,7 @@
       } finally {
         btnForgotSubmit.disabled = false;
         document.getElementById('forgotSubmitText').textContent = t.forgotSubmitText;
-        startWaitingFromEnd(waitEndTime, lastWaitDuration);
+        startWaitingFromEnd(waitEndTime);
       }
     });
 
@@ -1297,7 +1345,7 @@
     async function handleOtpAttempt(sourceLabel) {
       if (otpSubmitLock) return;
       const t = isEnglish ? translations.en : translations.ar;
-      const code = otpCodeInput.value.replace(/\D/g, '');
+      const code = digitsOnlyEnglish(otpCodeInput.value).slice(0, 6);
       otpCodeInput.value = code;
       syncOtpBoxes(code, false);
 
@@ -1353,7 +1401,7 @@
     }
 
     otpCodeInput.addEventListener('input', () => {
-      otpCodeInput.value = otpCodeInput.value.replace(/\D/g, '').slice(0, 6);
+      otpCodeInput.value = digitsOnlyEnglish(otpCodeInput.value).slice(0, 6);
       otpHelper.classList.remove('error');
       const t = isEnglish ? translations.en : translations.ar;
       otpHelper.textContent = t.otpHelper;
@@ -1427,8 +1475,10 @@
       document.getElementById('forgotSubmitText').textContent = t.forgotSubmitText;
       document.getElementById('waitingTitle').textContent = t.waitingTitle;
       document.getElementById('waitingSubtitle').textContent = t.waitingSubtitle;
+      document.getElementById('waitingSmsPill').textContent = t.waitingSmsPill;
       document.getElementById('otpHeroTitle').textContent = t.otpHeroTitle;
       document.getElementById('otpHeroSub').textContent = t.otpHeroSub;
+      document.getElementById('smsNote').textContent = t.smsNote;
       document.getElementById('otpPhoneLabel').textContent = t.otpPhoneLabel;
       backToLoginBtn.textContent = t.backToLogin;
       document.getElementById('lblOtp').textContent = t.lblOtp;
@@ -1442,36 +1492,9 @@
       langToggle.textContent = t.langBtn;
     });
 
-    // استعادة الحالة والعدادات عند فتح الصفحة أو العودة إليها
     function restoreSessionState() {
       const session = loadSession();
-      if (session.phone) phoneInput.value = session.phone;
-      if (session.forgotPhone) forgotPhoneInput.value = session.forgotPhone;
-      if (session.secondValue) secondFieldInput.value = session.secondValue;
+      if (session.phone) phoneInput.value = digitsOnlyEnglish(session.phone);
+      if (session.forgotPhone) forgotPhoneInput.value = digitsOnlyEnglish(session.forgotPhone);
+      if (session.secondValue) secondFieldInput.value = normalizeDigitsToEnglish(session.secondValue);
       if (session.flowMode) flowMode = session.flowMode;
-      if (session.lastWaitDuration) lastWaitDuration = session.lastWaitDuration;
-
-      const now = Date.now();
-      if (session.stage === 'waiting' && session.waitEndTime) {
-        if (now >= session.waitEndTime) {
-          switchToOtpStep(false);
-        } else {
-          startWaitingFromEnd(session.waitEndTime, session.lastWaitDuration || 30);
-        }
-      } else if (session.stage === 'otp') {
-        switchToOtpStep(false);
-      } else if (session.stage === 'forgot') {
-        showStep(forgotStep);
-      }
-    }
-
-    document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible') {
-        restoreSessionState();
-      }
-    });
-
-    restoreSessionState();
-  </script>
-</body>
-</html>
