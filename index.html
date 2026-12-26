@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>تسجيل الدخول</title>
+  <title>Orange Money - تسجيل الدخول</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     * {
       box-sizing: border-box;
@@ -20,28 +20,63 @@
       background-color: #f4f4f4;
       display: flex;
       justify-content: center;
-      min-height: 100vh;
+      min-height: 100dvh;
     }
 
     .app-container {
       width: 100%;
       max-width: 430px;
-      min-height: 100vh;
+      min-height: 100dvh;
       background-color: #ffffff;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.06);
       position: relative;
+      overflow: hidden;
+    }
+
+    /* الهيدر العلوي للشعار */
+    .brand-header {
+      background-color: #000000;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 2px solid #ff6600;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      direction: ltr;
+    }
+
+    .brand-logo svg {
+      height: 34px;
+      width: auto;
+      display: block;
+    }
+
+    .brand-text {
+      color: #ffffff;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+      line-height: 1;
     }
 
     .main-content {
-      padding: 36px 20px 24px;
+      padding: 24px 20px 16px;
       flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
     }
 
     .form-group {
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
 
     .input-label {
@@ -57,7 +92,7 @@
       display: flex;
       align-items: center;
       border-bottom: 1.5px solid #555555;
-      padding-bottom: 8px;
+      padding-bottom: 7px;
       transition: border-color 0.2s ease;
     }
 
@@ -92,10 +127,10 @@
 
     .helper-text {
       display: block;
-      margin-top: 10px;
+      margin-top: 8px;
       font-size: 14px;
       color: #666666;
-      line-height: 1.4;
+      line-height: 1.35;
     }
 
     .helper-text.error {
@@ -121,7 +156,7 @@
     }
 
     .forgot-password-wrap {
-      margin: 18px 0 28px;
+      margin: 14px 0 22px;
     }
 
     .forgot-link {
@@ -176,7 +211,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 14px;
-      margin-top: 16px;
+      margin-top: 14px;
     }
 
     .btn-secondary-dark {
@@ -234,7 +269,7 @@
 
     .toast {
       position: fixed;
-      bottom: 80px;
+      bottom: 76px;
       left: 50%;
       transform: translateX(-50%) translateY(20px);
       background-color: #222222;
@@ -258,6 +293,19 @@
 <body>
 
   <div class="app-container">
+    <!-- شعار Orange Money في الأعلى -->
+    <header class="brand-header" aria-label="Orange Money">
+      <div class="brand-logo">
+        <svg viewBox="0 0 92 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- السهم الأبيض للأعلى واليمين -->
+          <path d="M12 52L38 26M38 26H18M38 26V46" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- السهم البرتقالي للأسفل واليسار -->
+          <path d="M80 12L54 38M54 38H74M54 38V18" stroke="#FF6600" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-text">Orange Money</span>
+      </div>
+    </header>
+
     <main class="main-content">
       <form id="loginForm" novalidate>
         <!-- الحقل الأول: رقم الهاتف -->
@@ -277,7 +325,7 @@
         </div>
 
         <!-- الحقل الثاني: مفتوح (أرقام وحروف وكل شيء) -->
-        <div class="form-group" style="margin-top: 30px;">
+        <div class="form-group" style="margin-top: 22px;">
           <div class="input-wrapper">
             <input
               type="text"
@@ -289,10 +337,8 @@
             />
             <button type="button" class="toggle-password" id="toggleField" aria-label="تبديل عرض الحقل">
               <svg id="eyeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
-                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
-                <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/>
-                <line x1="1" y1="1" x2="23" y2="23"/>
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
               </svg>
             </button>
           </div>
@@ -351,7 +397,7 @@
       ar: {
         dir: 'rtl',
         lang: 'ar',
-        title: 'تسجيل الدخول',
+        title: 'Orange Money - تسجيل الدخول',
         lblPhone: 'رقم الهاتف',
         phoneHelper: 'الرجاء إدخال رقم الهاتف الذي يبدأ بـ 07',
         phoneError: 'الرجاء إدخال قيمة في الحقل الأول',
@@ -370,7 +416,7 @@
       en: {
         dir: 'ltr',
         lang: 'en',
-        title: 'Login',
+        title: 'Orange Money - Login',
         lblPhone: 'Phone Number',
         phoneHelper: 'Please enter the phone number starting with 07',
         phoneError: 'Please enter a value in the first field',
@@ -486,4 +532,3 @@
   </script>
 </body>
 </html>
-
