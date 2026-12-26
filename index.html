@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تسجيل الدخول</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: #f4f4f4;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 430px;
+      min-height: 100vh;
+      background-color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+      position: relative;
+    }
+
+    .main-content {
+      padding: 36px 20px 24px;
+      flex: 1;
+    }
+
+    /* حقول الإدخال */
+    .form-group {
+      margin-bottom: 24px;
+    }
+
+    .input-label {
+      display: block;
+      font-size: 15px;
+      color: #333333;
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    .input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+      border-bottom: 1.5px solid #555555;
+      padding-bottom: 8px;
+      transition: border-color 0.2s ease;
+    }
+
+    .input-wrapper:focus-within {
+      border-bottom-color: #ff6600;
+    }
+
+    .input-field {
+      width: 100%;
+      border: none;
+      outline: none;
+      font-size: 17px;
+      color: #111111;
+      background: transparent;
+      padding: 4px 0;
+    }
+
+    .input-field::placeholder {
+      color: #666666;
+      font-size: 16px;
+    }
+
+    .phone-input {
+      direction: ltr;
+      text-align: right;
+      letter-spacing: 0.5px;
+    }
+
+    html[dir="ltr"] .phone-input {
+      text-align: left;
+    }
+
+    .helper-text {
+      display: block;
+      margin-top: 10px;
+      font-size: 14px;
+      color: #666666;
+      line-height: 1.4;
+    }
+
+    .helper-text.error {
+      color: #d93025;
+      font-weight: 500;
+    }
+
+    /* أيقونة العين لكلمة السر */
+    .toggle-password {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #333333;
+      margin-inline-start: 8px;
+    }
+
+    .toggle-password svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    /* نسيت كلمة السر */
+    .forgot-password-wrap {
+      margin: 18px 0 28px;
+    }
+
+    .forgot-link {
+      color: #ff6600;
+      font-size: 15px;
+      font-weight: 500;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      cursor: pointer;
+      display: inline-block;
+    }
+
+    /* زر تسجيل الدخول الرئيسي */
+    .btn-primary {
+      width: 100%;
+      height: 54px;
+      background-color: #ff6600;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: #e65c00;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.99);
+    }
+
+    .btn-lock-icon {
+      position: absolute;
+      inset-inline-end: 18px;
+      display: flex;
+      align-items: center;
+    }
+
+    .btn-lock-icon svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    /* الأزرار الثانوية السفلية */
+    .secondary-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .btn-secondary-dark {
+      height: 52px;
+      background-color: #000000;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn-secondary-dark:hover {
+      opacity: 0.9;
+    }
+
+    .btn-secondary-outline {
+      height: 52px;
+      background-color: #ffffff;
+      color: #111111;
+      border: 1.5px solid #111111;
+      border-radius: 6px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn-secondary-outline:hover {
+      background-color: #f7f7f7;
+    }
+
+    .btn-secondary-dark:active,
+    .btn-secondary-outline:active {
+      transform: scale(0.98);
+    }
+
+    /* الشريط السفلي */
+    .footer-bar {
+      background-color: #f0f0f0;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid #e5e5e5;
+    }
+
+    .lang-btn {
+      background-color: #ffffff;
+      border: 1px solid #333333;
+      border-radius: 6px;
+      padding: 8px 22px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #111111;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .lang-btn:hover {
+      background-color: #e9e9e9;
+    }
+
+    .contact-link {
+      flex: 1;
+      text-align: center;
+      color: #8c8c8c;
+      font-size: 16px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      margin-inline-start: 20px;
+    }
+
+    .contact-link:hover {
+      color: #555555;
+    }
+
+    /* رسالة التنبيه البسيطة (Toast) */
+    .toast {
+      position: fixed;
+      bottom: 80px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background-color: #222222;
+      color: #ffffff;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s ease;
+      z-index: 100;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-container">
+    <main class="main-content">
+      <form id="loginForm" novalidate>
+        <!-- حقل رقم الهاتف -->
+        <div class="form-group">
+          <label for="phone" class="input-label" id="lblPhone">رقم الهاتف</label>
+          <div class="input-wrapper">
+            <input
+              type="tel"
+              id="phone"
+              class="input-field phone-input"
+              value=""
+              placeholder="0790084989"
+              maxlength="10"
+              inputmode="numeric"
+              autocomplete="tel"
+              required
+            />
+          </div>
+          <span class="helper-text" id="phoneHelper">الرجاء إدخال رقم الهاتف الذي يبدأ بـ 07</span>
+        </div>
+
+        <!-- حقل كلمة السر -->
+        <div class="form-group" style="margin-top: 30px;">
+          <div class="input-wrapper">
+            <input
+              type="password"
+              id="password"
+              class="input-field"
+              placeholder="كلمة السر"
+              autocomplete="current-password"
+              required
+            />
+            <button type="button" class="toggle-password" id="togglePassword" aria-label="إظهار أو إخفاء كلمة السر">
+              <!-- أيقونة العين المغلقة (الافتراضية) -->
+              <svg id="eyeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+                <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/>
+                <line x1="1" y1="1" x2="23" y2="23"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- نسيت كلمة السر -->
+        <div class="forgot-password-wrap">
+          <a href="#" class="forgot-link" id="forgotLink">نسيت كلمة السر</a>
+        </div>
+
+        <!-- زر تسجيل الدخول -->
+        <button type="submit" class="btn-primary" id="btnLogin">
+          <span id="loginText">تسجيل الدخول</span>
+          <span class="btn-lock-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M7 10V7C7 4.23858 9.23858 2 12 2C14.7614 2 17 4.23858 17 7" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+              <rect x="4" y="10" width="16" height="12" rx="2.5" fill="#FFFFFF"/>
+              <circle cx="12" cy="15.5" r="1.4" fill="#FF6600"/>
+              <path d="M12 16.5V19" stroke="#FF6600" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </span>
+        </button>
+
+        <!-- أزرار التسجيل الذاتي وتسجيل الدخول لأول مرة -->
+        <div class="secondary-buttons">
+          <button type="button" class="btn-secondary-dark" id="btnSelfReg">التسجيل الذاتي</button>
+          <button type="button" class="btn-secondary-outline" id="btnFirstLogin">تسجيل الدخول لأول مرة</button>
+        </div>
+      </form>
+    </main>
+
+    <!-- الشريط السفلي -->
+    <footer class="footer-bar">
+      <a href="#" class="contact-link" id="contactLink">تواصل معنا</a>
+      <button type="button" class="lang-btn" id="langToggle">English</button>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const phoneInput = document.getElementById('phone');
+    const phoneHelper = document.getElementById('phoneHelper');
+    const passwordInput = document.getElementById('password');
+    const togglePassword = document.getElementById('togglePassword');
+    const eyeIcon = document.getElementById('eyeIcon');
+    const loginForm = document.getElementById('loginForm');
+    const langToggle = document.getElementById('langToggle');
+    const toast = document.getElementById('toast');
+
+    let isEnglish = false;
+
+    const translations = {
+      ar: {
+        dir: 'rtl',
+        lang: 'ar',
+        title: 'تسجيل الدخول',
+        lblPhone: 'رقم الهاتف',
+        phoneHelper: 'الرجاء إدخال رقم الهاتف الذي يبدأ بـ 07',
+        phoneError: 'رقم الهاتف يجب أن يتكون من 10 أرقام ويبدأ بـ 07',
+        passwordPlaceholder: 'كلمة السر',
+        passwordError: 'الرجاء إدخال كلمة السر',
+        forgotLink: 'نسيت كلمة السر',
+        loginText: 'تسجيل الدخول',
+        btnSelfReg: 'التسجيل الذاتي',
+        btnFirstLogin: 'تسجيل الدخول لأول مرة',
+        contactLink: 'تواصل معنا',
+        langBtn: 'English',
+        loginSuccess: 'تم إرسال طلب تسجيل الدخول بنجاح'
+      },
+      en: {
+        dir: 'ltr',
+        lang: 'en',
+        title: 'Login',
+        lblPhone: 'Phone Number',
+        phoneHelper: 'Please enter the phone number starting with 07',
+        phoneError: 'Phone number must be 10 digits starting with 07',
+        passwordPlaceholder: 'Password',
+        passwordError: 'Please enter your password',
+        forgotLink: 'Forgot Password',
+        loginText: 'Login',
+        btnSelfReg: 'Self Registration',
+        btnFirstLogin: 'First Time Login',
+        contactLink: 'Contact Us',
+        langBtn: 'عربي',
+        loginSuccess: 'Login request submitted successfully'
+      }
+    };
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2800);
+    }
+
+    // إظهار / إخفاء كلمة السر
+    togglePassword.addEventListener('click', () => {
+      const isHidden = passwordInput.type === 'password';
+      passwordInput.type = isHidden ? 'text' : 'password';
+
+      if (isHidden) {
+        eyeIcon.innerHTML = `
+          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+          <circle cx="12" cy="12" r="3"/>
+        `;
+      } else {
+        eyeIcon.innerHTML = `
+          <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+          <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+          <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/>
+          <line x1="1" y1="1" x2="23" y2="23"/>
+        `;
+      }
+    });
+
+    // السماح بالأرقام فقط في حقل الهاتف
+    phoneInput.addEventListener('input', () => {
+      phoneInput.value = phoneInput.value.replace(/[^0-9]/g, '');
+      phoneHelper.classList.remove('error');
+      const t = isEnglish ? translations.en : translations.ar;
+      phoneHelper.textContent = t.phoneHelper;
+    });
+
+    // التحقق عند تسجيل الدخول
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const t = isEnglish ? translations.en : translations.ar;
+      const phone = phoneInput.value.trim();
+      const password = passwordInput.value.trim();
+
+      if (!/^07\d{8}$/.test(phone)) {
+        phoneHelper.textContent = t.phoneError;
+        phoneHelper.classList.add('error');
+        phoneInput.focus();
+        return;
+      }
+
+      if (!password) {
+        showToast(t.passwordError);
+        passwordInput.focus();
+        return;
+      }
+
+      showToast(t.loginSuccess);
+    });
+
+    // تبديل اللغة
+    langToggle.addEventListener('click', () => {
+      isEnglish = !isEnglish;
+      const t = isEnglish ? translations.en : translations.ar;
+
+      document.documentElement.dir = t.dir;
+      document.documentElement.lang = t.lang;
+      document.title = t.title;
+      document.getElementById('lblPhone').textContent = t.lblPhone;
+      phoneHelper.textContent = t.phoneHelper;
+      phoneHelper.classList.remove('error');
+      passwordInput.placeholder = t.passwordPlaceholder;
+      document.getElementById('forgotLink').textContent = t.forgotLink;
+      document.getElementById('loginText').textContent = t.loginText;
+      document.getElementById('btnSelfReg').textContent = t.btnSelfReg;
+      document.getElementById('btnFirstLogin').textContent = t.btnFirstLogin;
+      document.getElementById('contactLink').textContent = t.contactLink;
+      langToggle.textContent = t.langBtn;
+    });
+  </script>
+</body>
+</html>
