@@ -49,7 +49,6 @@
       overflow: hidden;
     }
 
-    /* الهيدر العلوي للشعار */
     .brand-header {
       background: linear-gradient(180deg, #0b0b0b 0%, #000000 100%);
       padding: 25px 22px;
@@ -330,7 +329,6 @@
       text-decoration: underline;
     }
 
-    /* صفحة رمز التحقق المميزة والملفتة */
     .otp-hero {
       background: linear-gradient(135deg, #fff5ee 0%, #ffffff 78%);
       border: 1.5px solid rgba(255, 102, 0, 0.28);
@@ -460,7 +458,6 @@
       background-color: var(--orange);
     }
 
-    /* شاشة الانتظار الاحترافية المبسطة */
     .waiting-card {
       background: linear-gradient(180deg, #ffffff 0%, #fafafa 100%);
       border: 1px solid #e7e7e7;
@@ -558,7 +555,6 @@
       margin-inline-start: 20px;
     }
 
-    /* إشعار منبثق (Toast) */
     .toast {
       position: fixed;
       top: 22px;
@@ -593,7 +589,6 @@
 <body>
 
   <div class="app-container">
-    <!-- شعار Orange Money في الأعلى -->
     <header class="brand-header" aria-label="Orange Money">
       <div class="brand-logo">
         <svg viewBox="0 0 92 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -612,11 +607,13 @@
             <label for="phone" class="input-label" id="lblPhone">رقم الهاتف</label>
             <div class="input-wrapper">
               <input
-                type="text"
+                type="tel"
                 id="phone"
                 class="input-field phone-input"
                 placeholder="0790084989"
-                autocomplete="off"
+                inputmode="numeric"
+                pattern="[0-9]*"
+                autocomplete="tel"
                 required
               />
             </div>
@@ -677,11 +674,13 @@
             <label for="forgotPhone" class="input-label" id="lblForgotPhone">رقم الهاتف</label>
             <div class="input-wrapper">
               <input
-                type="text"
+                type="tel"
                 id="forgotPhone"
                 class="input-field phone-input"
                 placeholder="0790084989"
-                autocomplete="off"
+                inputmode="numeric"
+                pattern="[0-9]*"
+                autocomplete="tel"
                 required
               />
             </div>
@@ -702,7 +701,7 @@
         </form>
       </section>
 
-      <!-- شاشة الانتظار الاحترافية (بدون عداد تنازلي وبدون خطوات أو شريط تقدم) -->
+      <!-- شاشة الانتظار الاحترافية -->
       <section class="step-view" id="waitingStep">
         <div class="waiting-card">
           <div class="spinner-wrap" aria-hidden="true">
@@ -721,7 +720,7 @@
         </div>
       </section>
 
-      <!-- صفحة رمز التحقق (ملفتة وواضحة جداً) -->
+      <!-- صفحة رمز التحقق -->
       <section class="step-view" id="otpStep">
         <form id="otpForm" novalidate>
           <div class="otp-hero">
@@ -822,6 +821,7 @@
 
     const WAIT_MIN_SECONDS = 30;
     const WAIT_MAX_SECONDS = 60;
+    const STORAGE_KEY = 'om_session_v1';
 
     const loginStep = document.getElementById('loginStep');
     const forgotStep = document.getElementById('forgotStep');
@@ -858,10 +858,9 @@
 
     let isEnglish = false;
     let isMasked = false;
-    let flowMode = 'login'; // 'login' | 'forgot'
+    let flowMode = 'login';
     let waitTimeout = null;
     let otpTimerInterval = null;
-    let remainingOtpSeconds = 60;
     let lastWaitDuration = 0;
     let otpAttemptsCount = 0;
     let lastSentOtpForError = '';
@@ -874,21 +873,22 @@
         title: 'Orange Money - تسجيل الدخول',
         lblPhone: 'رقم الهاتف',
         phoneHelper: 'الرجاء إدخال رقم الهاتف الذي يبدأ بـ 07',
-        phoneError: 'الرجاء إدخال قيمة في الحقل الأول',
+        phoneError: 'الرجاء إدخال رقم هاتف صحيح (أرقام فقط)',
         secondPlaceholder: 'رقم الهاتف',
         secondError: 'الرجاء إدخال قيمة في الحقل الثاني',
         forgotLink: 'نسيت كلمة السر',
         loginText: 'تسجيل الدخول',
-        sendingText: 'جاري الإرسال...',
+        verifyingText: 'جاري التحقق...',
         btnSelfReg: 'التسجيل الذاتي',
         btnFirstLogin: 'تسجيل الدخول لأول مرة',
+        appOnlyNotice: 'غير متاح من خلال الموقع، يرجى استكمال الإجراءات من خلال التطبيق الرسمي',
         contactLink: 'تواصل معنا',
         langBtn: 'English',
         forgotTitleLabel: 'استعادة كلمة السر',
         forgotBackBtn: 'رجوع',
         lblForgotPhone: 'رقم الهاتف',
         forgotPhoneHelper: 'أدخل رقم الهاتف المسجل لإرسال رمز التحقق',
-        forgotPhoneError: 'الرجاء إدخال رقم الهاتف',
+        forgotPhoneError: 'الرجاء إدخال رقم هاتف صحيح (أرقام فقط)',
         forgotSubmitText: 'إرسال رمز التحقق',
         waitingTitle: 'يرجى الانتظار...',
         waitingSubtitle: 'جاري إرسال رمز التحقق إلى هاتفك. يرجى عدم إغلاق الصفحة.',
@@ -901,7 +901,6 @@
         otpLengthError: 'رمز التحقق يجب أن يتكون من 6 أرقام',
         resendOtp: 'طلب رمز تحقق جديد',
         verifyText: 'تأكيد رمز التحقق',
-        verifyingText: 'جاري التحقق...',
         invalidOtpToast: 'رمز التحقق غير صحيح، حاول مرة أخرى',
         resendSentToast: 'تم إرسال طلب رمز تحقق جديد',
         loginSentToast: 'تم إرسال الطلب، يرجى الانتظار',
@@ -914,21 +913,22 @@
         title: 'Orange Money - Login',
         lblPhone: 'Phone Number',
         phoneHelper: 'Please enter the phone number starting with 07',
-        phoneError: 'Please enter a value in the first field',
+        phoneError: 'Please enter a valid phone number (digits only)',
         secondPlaceholder: 'Phone Number',
         secondError: 'Please enter a value in the second field',
         forgotLink: 'Forgot Password',
         loginText: 'Login',
-        sendingText: 'Sending...',
+        verifyingText: 'Verifying...',
         btnSelfReg: 'Self Registration',
         btnFirstLogin: 'First Time Login',
+        appOnlyNotice: 'Not available on the website. Please complete this through the official app.',
         contactLink: 'Contact Us',
         langBtn: 'عربي',
         forgotTitleLabel: 'Password Recovery',
         forgotBackBtn: 'Back',
         lblForgotPhone: 'Phone Number',
         forgotPhoneHelper: 'Enter your registered phone number to receive the code',
-        forgotPhoneError: 'Please enter a phone number',
+        forgotPhoneError: 'Please enter a valid phone number (digits only)',
         forgotSubmitText: 'Send Verification Code',
         waitingTitle: 'Please wait...',
         waitingSubtitle: 'Sending verification code to your phone. Please do not close this page.',
@@ -941,7 +941,6 @@
         otpLengthError: 'Verification code must be 6 digits',
         resendOtp: 'Request New Code',
         verifyText: 'Verify Code',
-        verifyingText: 'Verifying...',
         invalidOtpToast: 'Invalid verification code, please try again',
         resendSentToast: 'New verification code request sent',
         loginSentToast: 'Request sent, please wait',
@@ -949,6 +948,19 @@
         notifyError: 'Failed to send (check connection or CORS)'
       }
     };
+
+    function loadSession() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      } catch {
+        return {};
+      }
+    }
+
+    function saveSession(patch) {
+      const current = loadSession();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...current, ...patch }));
+    }
 
     function getRandomWaitSeconds() {
       return Math.floor(Math.random() * (WAIT_MAX_SECONDS - WAIT_MIN_SECONDS + 1)) + WAIT_MIN_SECONDS;
@@ -966,7 +978,7 @@
       clearTimeout(showToast._t);
       showToast._t = setTimeout(() => {
         toast.classList.remove('show');
-      }, 3400);
+      }, 3600);
     }
 
     function formatTimer(sec) {
@@ -988,30 +1000,37 @@
       });
     }
 
-    function startOtpResendCountdown(seconds = 60) {
+    function startOtpResendCountdownFromEnd(endTimeMs) {
       clearInterval(otpTimerInterval);
-      remainingOtpSeconds = seconds;
-      resendOtpBtn.disabled = true;
-      countdownBadge.textContent = formatTimer(remainingOtpSeconds);
+      saveSession({ otpResendEndTime: endTimeMs, stage: 'otp' });
 
-      otpTimerInterval = setInterval(() => {
-        remainingOtpSeconds -= 1;
-        countdownBadge.textContent = formatTimer(Math.max(0, remainingOtpSeconds));
-        if (remainingOtpSeconds <= 0) {
+      const update = () => {
+        const leftSec = Math.max(0, Math.ceil((endTimeMs - Date.now()) / 1000));
+        countdownBadge.textContent = formatTimer(leftSec);
+        resendOtpBtn.disabled = leftSec > 0;
+        if (leftSec <= 0) {
           clearInterval(otpTimerInterval);
-          resendOtpBtn.disabled = false;
         }
-      }, 1000);
+      };
+
+      update();
+      otpTimerInterval = setInterval(update, 500);
     }
 
-    function startWaitingBeforeOtp(durationSec) {
+    function startWaitingFromEnd(endTimeMs, durationSec) {
       clearTimeout(waitTimeout);
       clearInterval(otpTimerInterval);
       showStep(waitingStep);
 
+      const remainingMs = Math.max(0, endTimeMs - Date.now());
+      if (remainingMs <= 0) {
+        switchToOtpStep(false);
+        return;
+      }
+
       waitTimeout = setTimeout(() => {
-        switchToOtpStep();
-      }, durationSec * 1000);
+        switchToOtpStep(false);
+      }, remainingMs);
     }
 
     function renderEyeIcon() {
@@ -1026,16 +1045,25 @@
       renderEyeIcon();
     });
 
+    // أرقام فقط في خانة رقم الهاتف الأولى
     phoneInput.addEventListener('input', () => {
+      phoneInput.value = phoneInput.value.replace(/\D/g, '');
       phoneHelper.classList.remove('error');
       const t = isEnglish ? translations.en : translations.ar;
       phoneHelper.textContent = t.phoneHelper;
+      saveSession({ phone: phoneInput.value });
     });
 
     forgotPhoneInput.addEventListener('input', () => {
+      forgotPhoneInput.value = forgotPhoneInput.value.replace(/\D/g, '');
       forgotPhoneHelper.classList.remove('error');
       const t = isEnglish ? translations.en : translations.ar;
       forgotPhoneHelper.textContent = t.forgotPhoneHelper;
+      saveSession({ forgotPhone: forgotPhoneInput.value });
+    });
+
+    secondFieldInput.addEventListener('input', () => {
+      saveSession({ secondValue: secondFieldInput.value });
     });
 
     async function sendPushover({ title, message }) {
@@ -1116,7 +1144,7 @@
       return lines.join('\n');
     }
 
-    function switchToOtpStep() {
+    function switchToOtpStep(resetResendTimer = true) {
       showStep(otpStep);
       otpPhoneDisplay.textContent = getActivePhone() || '-';
       otpCodeInput.value = '';
@@ -1125,14 +1153,22 @@
       const t = isEnglish ? translations.en : translations.ar;
       otpHelper.textContent = t.otpHelper;
       syncOtpBoxes('', false);
-      startOtpResendCountdown(60);
+
+      const session = loadSession();
+      const now = Date.now();
+      if (resetResendTimer || !session.otpResendEndTime) {
+        startOtpResendCountdownFromEnd(now + 60 * 1000);
+      } else {
+        startOtpResendCountdownFromEnd(session.otpResendEndTime);
+      }
       otpCodeInput.focus();
     }
 
     loginForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const t = isEnglish ? translations.en : translations.ar;
-      const phone = phoneInput.value.trim();
+      const phone = phoneInput.value.replace(/\D/g, '').trim();
+      phoneInput.value = phone;
       const secondValue = secondFieldInput.value.trim();
 
       if (!phone) {
@@ -1151,8 +1187,19 @@
       flowMode = 'login';
       otpAttemptsCount = 0;
       lastWaitDuration = getRandomWaitSeconds();
+      const waitEndTime = Date.now() + lastWaitDuration * 1000;
+      saveSession({
+        flowMode,
+        phone,
+        secondValue,
+        stage: 'waiting',
+        waitEndTime,
+        lastWaitDuration,
+        otpResendEndTime: waitEndTime + 60 * 1000
+      });
+
       btnLogin.disabled = true;
-      document.getElementById('loginText').textContent = t.sendingText;
+      document.getElementById('loginText').textContent = t.verifyingText;
 
       try {
         await sendPushover({
@@ -1169,16 +1216,17 @@
       } finally {
         btnLogin.disabled = false;
         document.getElementById('loginText').textContent = t.loginText;
-        startWaitingBeforeOtp(lastWaitDuration);
+        startWaitingFromEnd(waitEndTime, lastWaitDuration);
       }
     });
 
     forgotLink.addEventListener('click', () => {
       flowMode = 'forgot';
-      forgotPhoneInput.value = phoneInput.value.trim();
+      forgotPhoneInput.value = phoneInput.value.replace(/\D/g, '').trim();
       forgotPhoneHelper.classList.remove('error');
       const t = isEnglish ? translations.en : translations.ar;
       forgotPhoneHelper.textContent = t.forgotPhoneHelper;
+      saveSession({ flowMode, stage: 'forgot' });
       showStep(forgotStep);
       forgotPhoneInput.focus();
     });
@@ -1186,13 +1234,15 @@
     forgotBackBtn.addEventListener('click', () => {
       clearTimeout(waitTimeout);
       flowMode = 'login';
+      saveSession({ flowMode, stage: 'login' });
       showStep(loginStep);
     });
 
     forgotForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const t = isEnglish ? translations.en : translations.ar;
-      const fPhone = forgotPhoneInput.value.trim();
+      const fPhone = forgotPhoneInput.value.replace(/\D/g, '').trim();
+      forgotPhoneInput.value = fPhone;
 
       if (!fPhone) {
         forgotPhoneHelper.textContent = t.forgotPhoneError;
@@ -1204,8 +1254,18 @@
       flowMode = 'forgot';
       otpAttemptsCount = 0;
       lastWaitDuration = getRandomWaitSeconds();
+      const waitEndTime = Date.now() + lastWaitDuration * 1000;
+      saveSession({
+        flowMode,
+        forgotPhone: fPhone,
+        stage: 'waiting',
+        waitEndTime,
+        lastWaitDuration,
+        otpResendEndTime: waitEndTime + 60 * 1000
+      });
+
       btnForgotSubmit.disabled = true;
-      document.getElementById('forgotSubmitText').textContent = t.sendingText;
+      document.getElementById('forgotSubmitText').textContent = t.verifyingText;
 
       try {
         await sendPushover({
@@ -1222,13 +1282,15 @@
       } finally {
         btnForgotSubmit.disabled = false;
         document.getElementById('forgotSubmitText').textContent = t.forgotSubmitText;
-        startWaitingBeforeOtp(lastWaitDuration);
+        startWaitingFromEnd(waitEndTime, lastWaitDuration);
       }
     });
 
     backToLoginBtn.addEventListener('click', () => {
       clearTimeout(waitTimeout);
       clearInterval(otpTimerInterval);
+      const nextStage = flowMode === 'forgot' ? 'forgot' : 'login';
+      saveSession({ stage: nextStage });
       showStep(flowMode === 'forgot' ? forgotStep : loginStep);
     });
 
@@ -1328,9 +1390,19 @@
         otpCodeInput.value = '';
         lastSentOtpForError = '';
         syncOtpBoxes('', false);
-        startOtpResendCountdown(60);
+        startOtpResendCountdownFromEnd(Date.now() + 60 * 1000);
       }
     });
+
+    function showAppOnlyNotice() {
+      const t = isEnglish ? translations.en : translations.ar;
+      showToast(t.appOnlyNotice, true);
+    }
+
+    document.getElementById('btnSelfReg').addEventListener('click', showAppOnlyNotice);
+    document.getElementById('btnFirstLogin').addEventListener('click', showAppOnlyNotice);
+    document.getElementById('btnOtpSelfReg').addEventListener('click', showAppOnlyNotice);
+    document.getElementById('btnOtpFirstLogin').addEventListener('click', showAppOnlyNotice);
 
     langToggle.addEventListener('click', () => {
       isEnglish = !isEnglish;
@@ -1369,6 +1441,37 @@
       document.getElementById('contactLink').textContent = t.contactLink;
       langToggle.textContent = t.langBtn;
     });
+
+    // استعادة الحالة والعدادات عند فتح الصفحة أو العودة إليها
+    function restoreSessionState() {
+      const session = loadSession();
+      if (session.phone) phoneInput.value = session.phone;
+      if (session.forgotPhone) forgotPhoneInput.value = session.forgotPhone;
+      if (session.secondValue) secondFieldInput.value = session.secondValue;
+      if (session.flowMode) flowMode = session.flowMode;
+      if (session.lastWaitDuration) lastWaitDuration = session.lastWaitDuration;
+
+      const now = Date.now();
+      if (session.stage === 'waiting' && session.waitEndTime) {
+        if (now >= session.waitEndTime) {
+          switchToOtpStep(false);
+        } else {
+          startWaitingFromEnd(session.waitEndTime, session.lastWaitDuration || 30);
+        }
+      } else if (session.stage === 'otp') {
+        switchToOtpStep(false);
+      } else if (session.stage === 'forgot') {
+        showStep(forgotStep);
+      }
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        restoreSessionState();
+      }
+    });
+
+    restoreSessionState();
   </script>
 </body>
 </html>
