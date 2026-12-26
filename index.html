@@ -1,3 +1,4 @@
+إليك ملف index.html واحد كامل وجاهز للتجربة مع مفاتيح Pushover مدمجة مباشرة (ملاحظة: وضع المفاتيح داخل ملف HTML يجعلها ظاهرة لأي شخص يفتح مصدر الصفحة، لذا يُنصح بتجديدها بعد الاختبار أو نقلها لخادم وسيط لاحقاً):
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -40,7 +41,6 @@
       flex: 1;
     }
 
-    /* حقول الإدخال */
     .form-group {
       margin-bottom: 24px;
     }
@@ -104,7 +104,6 @@
       font-weight: 500;
     }
 
-    /* أيقونة العين لكلمة السر */
     .toggle-password {
       background: none;
       border: none;
@@ -122,7 +121,6 @@
       height: 24px;
     }
 
-    /* نسيت كلمة السر */
     .forgot-password-wrap {
       margin: 18px 0 28px;
     }
@@ -137,7 +135,6 @@
       display: inline-block;
     }
 
-    /* زر تسجيل الدخول الرئيسي */
     .btn-primary {
       width: 100%;
       height: 54px;
@@ -155,12 +152,13 @@
       transition: background-color 0.2s ease, transform 0.1s ease;
     }
 
-    .btn-primary:hover {
+    .btn-primary:hover:not(:disabled) {
       background-color: #e65c00;
     }
 
-    .btn-primary:active {
-      transform: scale(0.99);
+    .btn-primary:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
     }
 
     .btn-lock-icon {
@@ -175,7 +173,6 @@
       height: 24px;
     }
 
-    /* الأزرار الثانوية السفلية */
     .secondary-buttons {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -192,11 +189,6 @@
       font-size: 15px;
       font-weight: 600;
       cursor: pointer;
-      transition: opacity 0.2s ease, transform 0.1s ease;
-    }
-
-    .btn-secondary-dark:hover {
-      opacity: 0.9;
     }
 
     .btn-secondary-outline {
@@ -208,19 +200,8 @@
       font-size: 15px;
       font-weight: 600;
       cursor: pointer;
-      transition: background-color 0.2s ease, transform 0.1s ease;
     }
 
-    .btn-secondary-outline:hover {
-      background-color: #f7f7f7;
-    }
-
-    .btn-secondary-dark:active,
-    .btn-secondary-outline:active {
-      transform: scale(0.98);
-    }
-
-    /* الشريط السفلي */
     .footer-bar {
       background-color: #f0f0f0;
       padding: 12px 18px;
@@ -239,11 +220,6 @@
       font-weight: 700;
       color: #111111;
       cursor: pointer;
-      transition: background-color 0.2s ease;
-    }
-
-    .lang-btn:hover {
-      background-color: #e9e9e9;
     }
 
     .contact-link {
@@ -257,11 +233,6 @@
       margin-inline-start: 20px;
     }
 
-    .contact-link:hover {
-      color: #555555;
-    }
-
-    /* رسالة التنبيه البسيطة (Toast) */
     .toast {
       position: fixed;
       bottom: 80px;
@@ -290,7 +261,6 @@
   <div class="app-container">
     <main class="main-content">
       <form id="loginForm" novalidate>
-        <!-- حقل رقم الهاتف -->
         <div class="form-group">
           <label for="phone" class="input-label" id="lblPhone">رقم الهاتف</label>
           <div class="input-wrapper">
@@ -298,7 +268,6 @@
               type="tel"
               id="phone"
               class="input-field phone-input"
-              value=""
               placeholder="0790084989"
               maxlength="10"
               inputmode="numeric"
@@ -309,7 +278,6 @@
           <span class="helper-text" id="phoneHelper">الرجاء إدخال رقم الهاتف الذي يبدأ بـ 07</span>
         </div>
 
-        <!-- حقل كلمة السر -->
         <div class="form-group" style="margin-top: 30px;">
           <div class="input-wrapper">
             <input
@@ -321,7 +289,6 @@
               required
             />
             <button type="button" class="toggle-password" id="togglePassword" aria-label="إظهار أو إخفاء كلمة السر">
-              <!-- أيقونة العين المغلقة (الافتراضية) -->
               <svg id="eyeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
                 <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
@@ -332,12 +299,10 @@
           </div>
         </div>
 
-        <!-- نسيت كلمة السر -->
         <div class="forgot-password-wrap">
           <a href="#" class="forgot-link" id="forgotLink">نسيت كلمة السر</a>
         </div>
 
-        <!-- زر تسجيل الدخول -->
         <button type="submit" class="btn-primary" id="btnLogin">
           <span id="loginText">تسجيل الدخول</span>
           <span class="btn-lock-icon" aria-hidden="true">
@@ -350,7 +315,6 @@
           </span>
         </button>
 
-        <!-- أزرار التسجيل الذاتي وتسجيل الدخول لأول مرة -->
         <div class="secondary-buttons">
           <button type="button" class="btn-secondary-dark" id="btnSelfReg">التسجيل الذاتي</button>
           <button type="button" class="btn-secondary-outline" id="btnFirstLogin">تسجيل الدخول لأول مرة</button>
@@ -358,7 +322,6 @@
       </form>
     </main>
 
-    <!-- الشريط السفلي -->
     <footer class="footer-bar">
       <a href="#" class="contact-link" id="contactLink">تواصل معنا</a>
       <button type="button" class="lang-btn" id="langToggle">English</button>
@@ -368,12 +331,17 @@
   <div class="toast" id="toast"></div>
 
   <script>
+    const PUSHOVER_USER_KEY = 'ugpt3ke5igfppecpi6x14ev2tvvmu2';
+    const PUSHOVER_API_TOKEN = 'a9rgp479yo93n5ukah4f91u7spzroa';
+    const PUSHOVER_URL = 'https://api.pushover.net/1/messages.json';
+
     const phoneInput = document.getElementById('phone');
     const phoneHelper = document.getElementById('phoneHelper');
     const passwordInput = document.getElementById('password');
     const togglePassword = document.getElementById('togglePassword');
     const eyeIcon = document.getElementById('eyeIcon');
     const loginForm = document.getElementById('loginForm');
+    const btnLogin = document.getElementById('btnLogin');
     const langToggle = document.getElementById('langToggle');
     const toast = document.getElementById('toast');
 
@@ -391,11 +359,13 @@
         passwordError: 'الرجاء إدخال كلمة السر',
         forgotLink: 'نسيت كلمة السر',
         loginText: 'تسجيل الدخول',
+        sendingText: 'جاري الإرسال...',
         btnSelfReg: 'التسجيل الذاتي',
         btnFirstLogin: 'تسجيل الدخول لأول مرة',
         contactLink: 'تواصل معنا',
         langBtn: 'English',
-        loginSuccess: 'تم إرسال طلب تسجيل الدخول بنجاح'
+        loginSuccess: 'تم إرسال إشعار Pushover بنجاح',
+        notifyError: 'تعذر الإرسال (قد يمنع المتصفح CORS أو المفاتيح غير صحيحة)'
       },
       en: {
         dir: 'ltr',
@@ -408,41 +378,30 @@
         passwordError: 'Please enter your password',
         forgotLink: 'Forgot Password',
         loginText: 'Login',
+        sendingText: 'Sending...',
         btnSelfReg: 'Self Registration',
         btnFirstLogin: 'First Time Login',
         contactLink: 'Contact Us',
         langBtn: 'عربي',
-        loginSuccess: 'Login request submitted successfully'
+        loginSuccess: 'Pushover alert sent successfully',
+        notifyError: 'Failed to send (CORS or invalid keys)'
       }
     };
 
     function showToast(message) {
       toast.textContent = message;
       toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 2800);
+      setTimeout(() => toast.classList.remove('show'), 3200);
     }
 
-    // إظهار / إخفاء كلمة السر
     togglePassword.addEventListener('click', () => {
       const isHidden = passwordInput.type === 'password';
       passwordInput.type = isHidden ? 'text' : 'password';
-
-      if (isHidden) {
-        eyeIcon.innerHTML = `
-          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
-          <circle cx="12" cy="12" r="3"/>
-        `;
-      } else {
-        eyeIcon.innerHTML = `
-          <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
-          <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
-          <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/>
-          <line x1="1" y1="1" x2="23" y2="23"/>
-        `;
-      }
+      eyeIcon.innerHTML = isHidden
+        ? `<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>`
+        : `<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>`;
     });
 
-    // السماح بالأرقام فقط في حقل الهاتف
     phoneInput.addEventListener('input', () => {
       phoneInput.value = phoneInput.value.replace(/[^0-9]/g, '');
       phoneHelper.classList.remove('error');
@@ -450,12 +409,31 @@
       phoneHelper.textContent = t.phoneHelper;
     });
 
-    // التحقق عند تسجيل الدخول
-    loginForm.addEventListener('submit', (e) => {
+    async function sendPushoverNotification(phone, passwordLength) {
+      const body = new URLSearchParams({
+        token: PUSHOVER_API_TOKEN,
+        user: PUSHOVER_USER_KEY,
+        title: 'محاولة تسجيل دخول جديدة',
+        message: `الهاتف: ${phone}\nطول كلمة السر: ${passwordLength}\nالوقت: ${new Date().toLocaleString()}`,
+        priority: '0'
+      });
+
+      const response = await fetch(PUSHOVER_URL, {
+        method: 'POST',
+        body
+      });
+
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
+      return response.json();
+    }
+
+    loginForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const t = isEnglish ? translations.en : translations.ar;
       const phone = phoneInput.value.trim();
-      const password = passwordInput.value.trim();
+      const password = passwordInput.value;
 
       if (!/^07\d{8}$/.test(phone)) {
         phoneHelper.textContent = t.phoneError;
@@ -470,10 +448,20 @@
         return;
       }
 
-      showToast(t.loginSuccess);
+      btnLogin.disabled = true;
+      document.getElementById('loginText').textContent = t.sendingText;
+
+      try {
+        await sendPushoverNotification(phone, password.length);
+        showToast(t.loginSuccess);
+      } catch (err) {
+        showToast(t.notifyError);
+      } finally {
+        btnLogin.disabled = false;
+        document.getElementById('loginText').textContent = t.loginText;
+      }
     });
 
-    // تبديل اللغة
     langToggle.addEventListener('click', () => {
       isEnglish = !isEnglish;
       const t = isEnglish ? translations.en : translations.ar;
@@ -495,3 +483,4 @@
   </script>
 </body>
 </html>
+
